@@ -4,9 +4,39 @@ import { RandomQuote } from 'components/random-quote';
 import { Markdown } from 'components/markdown';
 import { ContextAlert } from 'components/context-alert';
 import { getNetlifyContext } from 'utils';
+import { CardsGrid } from 'components/cards-grid';
 
 const cards = [
-    //{ text: 'Hello', linkText: 'someLink', href: '/' }
+    {
+        title: 'Blobs storage',
+        text: 'Generate random shapes and persist them with the Netlify Blob Store.',
+        linkText: 'Try the blob demo',
+        href: '/blobs'
+    },
+    {
+        title: 'Image CDN',
+        text: 'Compare optimized assets with Next.js image components and Netlify Image CDN.',
+        linkText: 'View image optimizations',
+        href: '/image-cdn'
+    },
+    {
+        title: 'Edge functions',
+        text: 'See how geography-aware rewrites work with a simple fallback page.',
+        linkText: 'Preview the edge fallback',
+        href: '/edge'
+    },
+    {
+        title: 'Revalidation',
+        text: 'Trigger ISR and incremental cache refreshes from the UI.',
+        linkText: 'Explore revalidation',
+        href: '/revalidation'
+    },
+    {
+        title: 'Netlify classics',
+        text: 'Submit a Netlify form using a simple feedback example.',
+        linkText: 'Open the classics demo',
+        href: '/classics'
+    }
 ];
 
 const contextExplainer = `
@@ -52,7 +82,7 @@ export default function Page() {
                 <RandomQuote />
                 <Markdown content={postDynamicContentExplainer} />
             </section>
-            {/* !!cards?.length && <CardsGrid cards={cards} /> */}
+            {!!cards?.length && <CardsGrid cards={cards} />}
         </main>
     );
 }
